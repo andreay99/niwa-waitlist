@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niwa, study plans from your own classes</title>
+<meta name="claude:search" content="A waitlist landing page for Niwa, a study app that turns a college student's Canvas courses into a daily study plan. It shows real Niwa screens with demo classes: the Today plan, an exam countdown drawn as a notebook, tap practice on a phone and a lesson. Visitors leave an email to join the waitlist. Warm paper look with a green accent.">
+<meta name="description" content="Niwa turns your Canvas courses into a daily study plan at your pace. Join the waitlist.">
+<link rel="stylesheet" href="./page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="mark" href="#top" aria-label="Niwa, top of page"><i aria-hidden="true">n</i>niwa</a>
+    <a class="go" href="#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Study plans built from your own classes</h1>
+        <p class="lead">Niwa turns your Canvas courses into a daily plan at your pace.</p>
+      </div>
+      <form class="signup" data-endpoint="https://formspree.io/f/xyejdzjj" novalidate>
+        <label for="email">Email address</label>
+        <div class="signup__row">
+          <input type="hidden" name="_subject" value="New Niwa waitlist sign-up">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@school.edu" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+        </div>
+        <p class="signup__help" id="email-help" aria-live="polite"></p>
+      </form>
+      <figure class="shot">
+        <div class="frame">
+          <picture>
+            <source media="(max-width: 40rem)" srcset="./img/today-plan.webp" width="1260" height="1315">
+            <img src="./img/today.webp" width="2200" height="1247" fetchpriority="high"
+                 alt="Niwa’s Today page: a Daily check with one Start button, then three lectures timed at 10, 18 and 18 minutes, and sticky notes for three finals next week.">
+          </picture>
+        </div>
+        <figcaption>
+          <span class="hand">Thursday’s plan, already made.</span>
+          <span class="note">Screens from Niwa, with demo classes.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <div class="container">
+      <div class="head">
+        <h2 id="what-h">Built around your real finals</h2>
+        <p class="lead">Each exam date, and the lectures you still need for it.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-exam">
+          <img src="./img/exam-soon.webp" width="2000" height="953" loading="lazy"
+               alt="Exam soon, drawn as an open notebook: BIO 201, Monday the 21st, a sticky note saying in 4 days, and 4 of 10 lectures learned.">
+          <h3>Every final, counted down</h3>
+          <p>Each class gets its date, the days left and what is still to learn.</p>
+        </article>
+        <article class="tile t-phone">
+          <h3>Practice in bed by tapping</h3>
+          <p>Multiple choice from your exam’s own review sheet, with no typing and no timer.</p>
+          <div class="phone">
+            <img src="./img/practice-phone.webp" width="900" height="1948" loading="lazy"
+                 alt="Tap practice on a phone: what molecule carries most of the cell’s usable energy? ATP is ticked, with one line on why.">
+          </div>
+        </article>
+        <article class="tile t-time">
+          <div>
+            <h3>Time at your pace</h3>
+            <p>Each estimate uses your own measured pace. If the plan won’t fit, Niwa says so.</p>
+          </div>
+          <ul class="ruled" aria-label="Times from the demo plan">
+            <li><span>Membrane Transport</span><span>10 min</span></li>
+            <li><span>Cellular Respiration</span><span>18 min</span></li>
+            <li><span>Daily check</span><span>6 min</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="teach-h">
+    <div class="container">
+      <div class="split">
+        <div class="frame">
+          <img src="./img/lesson.webp" width="1366" height="656" loading="lazy"
+               alt="A lesson part in Niwa: a question card asking for a guess before the answer, with Guess, then learn it and No idea buttons.">
+        </div>
+        <div>
+          <h2 id="teach-h">It teaches what you missed</h2>
+          <p class="lead">Skipped a lecture? Learn teaches it in small parts.</p>
+          <ul class="facts">
+            <li>Guess first, then see the answer.</li>
+            <li>One part at a time, with its minutes shown.</li>
+            <li>A question at the end of every part.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="start-h">
+    <div class="container">
+      <div class="head"><h2 id="start-h">Three steps to a plan</h2></div>
+      <ol class="steps">
+        <li><h3>Add the Chrome extension</h3><p>It reads Canvas with the login you already have.</p></li>
+        <li><h3>Sync your classes</h3><p>Niwa copies your lectures, homework and exam dates.</p></li>
+        <li><h3>Press Start</h3><p>Niwa picks the next small step. You can also press Enter.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wont-h">
+    <div class="container">
+      <div class="rows-head"><h2 id="wont-h">What Niwa won’t do</h2></div>
+      <ul class="rows">
+        <li><h3>Break a streak</h3><p>A missed day resets nothing.</p></li>
+        <li><h3>Do open homework</h3><p>Open homework only becomes practice with new numbers.</p></li>
+        <li><h3>Change Canvas</h3><p>It only reads your courses.</p></li>
+        <li><h3>Read your AI chats</h3><p>Niwa never sees what you ask an AI.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="join">
+  <div class="container">
+    <h2>Finals come every semester</h2>
+    <form class="signup" data-endpoint="https://formspree.io/f/xyejdzjj" novalidate>
+      <label for="email2">Email address</label>
+      <div class="signup__row">
+        <input type="hidden" name="_subject" value="New Niwa waitlist sign-up">
+        <input id="email2" name="email" type="email" autocomplete="email" placeholder="you@school.edu" required>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </div>
+      <p class="signup__help" id="email2-help" aria-live="polite"></p>
+    </form>
+    <div class="colophon">
+      <span class="mark" aria-hidden="true"><i>n</i>niwa</span>
+      <span>Niwa, said NEE-wah, is Japanese for garden. In testing with one student, fall 2026.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const input = form.querySelector('input[type=email]'), help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = input.checkValidity();
+    input.toggleAttribute('aria-invalid', !ok);
+    if (!ok) { input.setAttribute('aria-describedby', help.id); help.textContent = 'That address looks incomplete. Write it as name@school.edu.'; input.focus(); return; }
+    input.removeAttribute('aria-describedby');
+    if (!form.dataset.endpoint) { help.textContent = 'Nothing was sent. This form is not connected yet.'; return; }
+    const btn = form.querySelector('button'); btn.disabled = true; help.textContent = 'Sending…';
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then((r) => { btn.disabled = false; help.textContent = r.ok ? 'You’re on the list. Niwa will email ' + input.value.trim() + ' when it opens.' : 'That did not go through. Try again in a minute.'; if (r.ok) input.value = ''; })
+      .catch(() => { btn.disabled = false; help.textContent = 'That did not go through. Check your connection and try again.'; });
+  });
+});
+</script>
+</body>
+</html>
