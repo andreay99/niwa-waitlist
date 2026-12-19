@@ -51,6 +51,10 @@ body { font-size: 1.0625rem; }
 .shot { grid-column: 1 / -1; margin: var(--space-xl) 0 0; }
 .frame { position: relative; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-spread); box-shadow: var(--shadow-page); overflow: hidden; }
 .frame img { width: 100%; height: auto; }
+/* the sketch that inks in to the real screen (index.html script); hidden unless the script runs it */
+.shot .sketch { display: none; }
+.shot.inking .sketch { display: block; position: absolute; inset: 0; background: var(--color-paper-2); }
+.shot.inking .sketch img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .shot figcaption { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); }
 .hand { font-family: var(--font-outlier); color: var(--color-pen); font-size: 1.375rem; line-height: 1.3; }
 .note { color: var(--color-muted); font-size: var(--text-sm); align-self: end; }
@@ -69,7 +73,13 @@ body { font-size: 1.0625rem; }
 .t-exam { grid-column: 1 / span 8; background: var(--color-paper); }
 .t-exam img { margin: calc(var(--space-sm) * -1) calc(var(--space-md) * -1) var(--space-md); width: calc(100% + var(--space-md) * 2); max-width: none; }
 .t-phone { grid-column: 9 / span 4; grid-row: span 2; background: var(--color-paper-3); }
-.t-phone .phone { margin-top: auto; align-self: center; width: min(100%, 300px); border-radius: 22px; border: 6px solid var(--color-ink); background: var(--color-ink); overflow: hidden; box-shadow: var(--shadow-page); }
+/* the real phone, with its pencil sketch tilted behind it (Dec 18, from PencilSketch's two phones) */
+.t-phone .phones { margin-top: auto; align-self: center; display: grid; justify-items: center; width: 100%; padding-top: var(--space-lg); }
+.t-phone .phones > * { grid-area: 1 / 1; }
+.t-phone .phone.phone--sketch { width: min(80%, 240px); transform: translate(24%, 7%) rotate(8deg); border: 1.5px solid var(--color-graphite); background: var(--color-paper); box-shadow: var(--shadow-page); }
+.t-phone { overflow: clip; }
+.t-phone .phone:not(.phone--sketch) { width: min(84%, 252px); transform: translate(-13%, 0) rotate(-3deg); }
+.t-phone .phone { align-self: center; width: min(100%, 300px); border-radius: 22px; border: 6px solid var(--color-ink); background: var(--color-ink); overflow: hidden; box-shadow: var(--shadow-page); }
 .t-phone .phone img { border-radius: 16px; }
 .t-time { grid-column: 1 / span 8; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: center; }
 .t-time h3 { margin-bottom: var(--space-sm); }

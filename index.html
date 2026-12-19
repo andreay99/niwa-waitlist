@@ -41,6 +41,10 @@
             <img src="./img/today.webp" width="2200" height="1247" fetchpriority="high"
                  alt="Niwa’s Today page: a Daily check with one Start button, then three lectures timed at 10, 18 and 18 minutes, and sticky notes for three finals next week.">
           </picture>
+          <picture class="sketch" aria-hidden="true">
+            <source media="(max-width: 40rem)" srcset="./img/today-plan-sketch.webp" width="900" height="939">
+            <img src="./img/today-sketch.webp" width="1600" height="907" alt="">
+          </picture>
         </div>
         <figcaption>
           <span class="hand">Thursday’s plan, already made.</span>
@@ -66,9 +70,12 @@
         <article class="tile t-phone">
           <h3>Practice in bed by tapping</h3>
           <p>Multiple choice from your exam’s own review sheet, with no typing and no timer.</p>
-          <div class="phone">
-            <img src="./img/practice-phone.webp" width="900" height="1948" loading="lazy"
-                 alt="Tap practice on a phone: what molecule carries most of the cell’s usable energy? ATP is ticked, with one line on why.">
+          <div class="phones">
+            <div class="phone phone--sketch" aria-hidden="true"><img src="./img/practice-phone-sketch.webp" width="600" height="1299" loading="lazy" alt=""></div>
+            <div class="phone">
+              <img src="./img/practice-phone.webp" width="900" height="1948" loading="lazy"
+                   alt="Tap practice on a phone: what molecule carries most of the cell’s usable energy? ATP is ticked, with one line on why.">
+            </div>
           </div>
         </article>
         <article class="tile t-time">
@@ -150,6 +157,23 @@
 </footer>
 
 <script>
+// The hero's one moment (Dec 18, from PencilSketch by Cobopso; our own code and images): Today starts as a pencil
+// sketch and inks in to the real screen, left to right, once. Without scripts or with reduced motion: the real screen.
+(() => {
+  const shot = document.querySelector('.shot'); if (!shot || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sketch = shot.querySelector('.sketch'), real = shot.querySelector('picture:not(.sketch) img'), pen = sketch.querySelector('img');
+  const ready = (img) => img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+  const late = new Promise((_, no) => setTimeout(no, 2500));   // slow connection: skip it, show the real screen
+  const seen = new Promise((ok) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); ok(); } }, { threshold: 0.35 }); io.observe(shot); });
+  Promise.race([Promise.all([ready(real), ready(pen)]), late]).then(() => {
+    shot.classList.add('inking');   // the sketch covers the screen until it is in view (on a phone it starts below the fold)
+    return seen;
+  }).then(() => {
+    const a = shot.querySelector('.sketch').animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }],
+      { duration: 1100, delay: 500, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' });
+    a.finished.then(() => shot.classList.remove('inking'));
+  }).catch(() => {});
+})();
 document.querySelectorAll('form[data-endpoint]').forEach((form) => {
   const input = form.querySelector('input[type=email]'), help = form.querySelector('[aria-live]');
   form.addEventListener('submit', (e) => {
