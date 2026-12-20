@@ -41,6 +41,21 @@ body { font-size: 1.0625rem; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 @media (hover: hover) and (pointer: fine) { .btn:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); } }
+/* Sent: the form's line crumpled into a ball (index.html), then a receipt in its place, torn along the bottom */
+.crumple { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); z-index: var(--z-toast); pointer-events: none; }
+.crumple-sheet { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 var(--space-md); overflow: hidden; white-space: nowrap;
+  background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-control); }
+.crumple-ball { position: absolute; left: 50%; top: 50%; width: var(--b); height: var(--b); margin: calc(var(--b) / -2) 0 0 calc(var(--b) / -2); overflow: visible; }
+.crumple-ball .p { fill: var(--color-paper-2); }
+.crumple-ball .s { fill: var(--color-ink); opacity: 0.09; }
+.crumple-ball .c { fill: none; stroke: var(--color-muted); stroke-opacity: 0.6; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.crumple-ball .e { fill: none; stroke: var(--color-muted); stroke-opacity: 0.7; stroke-width: 1.4; stroke-linejoin: round; }
+.receipt { padding: var(--space-md) var(--space-lg) var(--space-lg); background: var(--color-paper-2); color: var(--color-ink); transform-origin: 50% 0;
+  -webkit-mask: conic-gradient(from -45deg at bottom, transparent, var(--color-ink) 1deg 89deg, transparent 90deg) 50% / 14px 100%;
+          mask: conic-gradient(from -45deg at bottom, transparent, var(--color-ink) 1deg 89deg, transparent 90deg) 50% / 14px 100%; }
+.receipt:focus { outline: none; }
+.receipt:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.receipt-t { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-lg); }
 .signup__help { min-height: 1.5em; margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
 
 .shot { grid-column: 1 / -1; margin: var(--space-xl) 0 0; }
@@ -62,20 +77,20 @@ body { font-size: 1.0625rem; }
 .pin-paper { left: -1.4%; top: 31%; width: 2.6%; --r: -5deg; }
 .pin-pencil { right: 22%; bottom: -3.5%; width: 28%; --r: -3deg; }
 .pin-card { right: -2.2%; top: -7%; width: 25%; --r: 3deg; }
-.card { position: relative; padding: 0.9em 1em 0.6em 2.2em; background: var(--color-paper-2); border-radius: var(--radius-card); font-size: clamp(0.8125rem, 1.1vw, 1rem); line-height: 1.6;
+.slip { position: relative; padding: 0.9em 1em 0.6em 2.2em; background: var(--color-paper-2); border-radius: var(--radius-card); font-size: clamp(0.8125rem, 1.1vw, 1rem); line-height: 1.6;
   background-image: linear-gradient(var(--color-redline), var(--color-redline)), repeating-linear-gradient(transparent 0 calc(1.6em - 1px), var(--color-ruled) calc(1.6em - 1px) 1.6em);
   background-size: 1px 100%, 100% 100%; background-position: 1.5em 0, 0 0.9em; background-repeat: no-repeat, repeat-y; }
 /* the card's shadow sits on its own layer so lifting it changes opacity, not box-shadow */
-.card::before, .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; transition: opacity 220ms var(--ease-out); }
-.card::before { box-shadow: 0 1px 2px rgba(29, 38, 32, 0.18), 0 6px 14px -6px rgba(29, 38, 32, 0.25); }
-.card::after { box-shadow: 0 18px 30px -12px rgba(29, 38, 32, 0.35); opacity: 0; }
-.pin.held .card::after { opacity: 1; }
-.card-q { color: var(--color-ink); }
-.card-a { position: relative; display: inline-block; margin-top: 0.1em; padding: 0 0.5em; font-family: var(--font-outlier); color: var(--color-pen); font-size: 1.35em; line-height: 1.3; }
-.card-a svg { position: absolute; left: -0.35em; top: -0.35em; width: calc(100% + 0.7em); height: calc(100% + 0.6em); overflow: visible; }
-.card-a path { fill: none; stroke: var(--color-pen); stroke-width: 1.6; stroke-linecap: round; }
+.slip::before, .slip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; transition: opacity 220ms var(--ease-out); }
+.slip::before { box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 18%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--color-ink) 25%, transparent); }
+.slip::after { box-shadow: 0 18px 30px -12px color-mix(in srgb, var(--color-ink) 35%, transparent); opacity: 0; }
+.pin.held .slip::after { opacity: 1; }
+.slip-q { color: var(--color-ink); }
+.slip-a { position: relative; display: inline-block; margin-top: 0.1em; padding: 0 0.5em; font-family: var(--font-outlier); color: var(--color-pen); font-size: 1.35em; line-height: 1.3; }
+.slip-a svg { position: absolute; left: -0.35em; top: -0.35em; width: calc(100% + 0.7em); height: calc(100% + 0.6em); overflow: visible; }
+.slip-a path { fill: none; stroke: var(--color-pen); stroke-width: 1.6; stroke-linecap: round; }
 .pin-card .lift::before { content: ""; position: absolute; z-index: 1; left: 38%; top: -0.55em; width: 26%; height: 1.2em; background: var(--color-tape); transform: rotate(-3deg); }
-@media (prefers-reduced-motion: reduce) { .pin .lift, .card::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pin .lift, .slip::after { transition: none; } }
 @media (max-width: 60rem) { .pin-card, .pin-pencil { display: none; } }
 @media (max-width: 40rem) { .pin-paper, .pin-clip { display: none; } }   /* on a phone the heading runs the full width, so nothing sits on it */
 .shot figcaption { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); }
