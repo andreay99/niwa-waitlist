@@ -1,10 +1,5 @@
-/* Hallmark · shape: Bento Grid (draw d4b048) · genre: editorial · theme: brand (Niwa DESIGN.md, locked)
- * paper: oklch(96.5% 0.006 85) · accent: oklch(44% 0.06 155) · display: Fraunces 600 · body: Atkinson Hyperlegible Next · job: join, the waitlist field in the hero and again as the footer · hero: Banner · nav: edge-aligned · footer: newsletter-first · signature: the real Today page, one Start button, under the headline
- * axes: light/roman-serif/cool · posture: Banner · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R (rhythm), split and rows broken by a quiet steps strip */
-/* waive 7b: Niwa DESIGN.md sets index cards and button text to #FFFFFF (card token); the locked system wins
- * waive 79: Banner hero; the space under the text holds the Today screen, which the hero figure owns
- * waive 37: the fourth family is Schibsted Grotesk for the wordmark only, as DESIGN.md requires */
+/* Niwa waitlist: paper, one green accent, Fraunces heads, Atkinson Hyperlegible Next for reading, Kalam for one hand-written line.
+   The hero is the real Today screen with a few desk things on it; the sign-up form sits beside the headline and again in the footer. */
 @import url("./tokens.css");
 @import url("./base.css");
 
