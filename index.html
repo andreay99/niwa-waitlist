@@ -52,8 +52,8 @@
         <div class="pin pin-clip" aria-hidden="true"><div class="lift"><img src="./img/prop-binderclip.webp" width="204" height="139" alt="" draggable="false"></div></div>
         <div class="pin pin-card" aria-hidden="true"><div class="lift">
           <div class="slip">
-            <p class="slip-q">Which molecule carries most of the cell’s usable energy?</p>
-            <p class="slip-a"><span>ATP</span><svg viewBox="0 0 64 34"><path d="M8 19c0-9 13-14 27-13 14 1 23 6 22 13-1 8-15 11-28 10C15 28 6 24 9 15c2-6 11-9 19-10"/></svg></p>
+            <p class="slip-q"><span class="pen-u">ATP carries most of the cell’s usable energy.</span></p>
+            <p class="slip-a"><span>on the exam</span><svg viewBox="0 0 64 34" preserveAspectRatio="none"><path pathLength="1" d="M8 19c0-9 13-14 27-13 14 1 23 6 22 13-1 8-15 11-28 10C15 28 6 24 9 15c2-6 11-9 19-10"/></svg></p>
           </div>
         </div></div>
         <div class="pin pin-paper" aria-hidden="true"><div class="lift"><img src="./img/prop-paperclip.webp" width="96" height="225" alt="" draggable="false"></div></div>
@@ -186,6 +186,32 @@
       { duration: 1100, delay: 500, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both' });
     a.finished.then(() => shot.classList.remove('inking'));
   }).catch(() => {});
+})();
+// Niwa's pen (Dec 20, after a Framer cursor effect; our own code): once the page is up, a pen labelled Niwa underlines
+// the lecture line on the desk's index card and rings "on the exam", the way Niwa marks your notes. Once per visit;
+// with reduced motion (or no animation support) the marks are simply there.
+(() => {
+  const card = document.querySelector('.pin-card'); if (!card) return;
+  const u = card.querySelector('.pen-u'), note = card.querySelector('.slip-a');
+  if (getComputedStyle(card).display === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) { card.classList.add('marked'); return; }
+  card.classList.add('unmarked');
+  setTimeout(() => {
+    const rs = [...u.getClientRects()]; if (!rs.length) { card.classList.replace('unmarked', 'marked'); return; }
+    const pen = document.createElement('div'); pen.className = 'pen-cursor'; pen.setAttribute('aria-hidden', 'true');
+    pen.innerHTML = '<svg viewBox="0 0 20 20"><path d="M3 17 L5 11 L14 2 L18 6 L9 15 Z"/><path class="tip" d="M3 17 L5 11 L9 15 Z"/></svg><span>Niwa</span>';
+    document.body.append(pen);
+    const at = (x, y) => `translate(${Math.round(x + scrollX)}px, ${Math.round(y + scrollY - 18)}px)`;
+    const a = rs[0], z = rs[rs.length - 1], n = note.getBoundingClientRect();
+    const run = pen.animate([
+      { transform: at(a.left + 60, a.top - 50), opacity: 0 },
+      { transform: at(a.left, a.bottom), opacity: 1, offset: 0.2 },
+      { transform: at(z.right, z.bottom), opacity: 1, offset: 0.55 },
+      { transform: at(n.right, n.top + n.height / 2), opacity: 1, offset: 0.85 },
+      { transform: at(n.right + 24, n.top - 10), opacity: 0 }], { duration: 2200, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' });
+    setTimeout(() => u.classList.add('drawing'), 440);
+    setTimeout(() => note.classList.add('drawing'), 1250);
+    run.onfinish = run.oncancel = () => { pen.remove(); card.classList.replace('unmarked', 'marked'); };
+  }, 700);
 })();
 // The desk (Dec 20, after a "Pinned" desk in Framer; our own code and Niwa's own objects): grab any of them and move it.
 // It stays where you drop it, inside the desk with a little room past its edge. The last one you touched sits on top.
